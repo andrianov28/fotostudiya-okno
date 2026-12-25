@@ -7,16 +7,55 @@ main{width:min(94%,1060px);margin:clamp(16px,5vh,64px) auto}
 header,footer,.price{display:flex;align-items:center;justify-content:space-between;gap:14px}
 header,footer{font-size:.77em;padding:12px 0 18px;color:#425274}footer{padding-top:20px;flex-wrap:wrap}
 b{font-weight:650}h1{font-size:clamp(32px,4.2vw,58px);letter-spacing:-.04em;line-height:1.04;margin:0 0 12px}
-p{margin:0}section{border-radius:22px;overflow:hidden;background:white;box-shadow:0 6px 26px #142b500b}
-.title{padding:clamp(22px,4vw,47px);display:flex;align-items:center;gap:15px;justify-content:space-between;background:#193451;color:#fff;position:relative}
-.title>div{z-index:1}.title p{font-size:.83em}.price{border-bottom:1px solid #dfe5ec;padding:22px clamp(17px,4vw,47px)}
+p{margin:0}section{position:relative;border-radius:22px;overflow:hidden;background:white;box-shadow:0 6px 26px #142b500b}
+.title{padding:clamp(22px,4vw,47px);display:flex;align-items:center;gap:15px;justify-content:space-between;background:#193451;color:#fff;position:relative;isolation:isolate}
+.title>.copy{position:relative;z-index:2}.title p{font-size:.83em}
+.title>svg{display:block;width:40%;height:100%;position:absolute;right:0;top:0;z-index:0}
+.price{border-bottom:1px solid #dfe5ec;padding:22px clamp(17px,4vw,47px)}
 .price:last-child{border-bottom:0}.price b{white-space:nowrap;font-size:1.2em;letter-spacing:-.025em}
 .price:target{background:#ffed9f;box-shadow:inset 7px 0 #eab532;color:#162941}
-svg{display:block;width:40%;height:100%;position:absolute;right:0;top:0}
-@media(max-width:720px){svg{display:none}.price b{font-size:1em}.price{gap:9px}main{width:93%}header{font-size:14px}}
+.o-hat{position:relative;display:inline-block}
+.hat{position:absolute;left:-.08em;top:-.5em;width:1.12em;height:1em;transform-origin:30% 95%;transform:rotate(-6deg);pointer-events:none;filter:drop-shadow(0 3px 5px #08182b55)}
+.hat svg{display:block;width:100%;height:100%}
+.snow{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.snow i,.snow .flake{position:absolute;top:-16px;left:var(--x);animation:fall var(--t,12s) linear var(--dl,0s) infinite}
+.snow i{width:var(--s,5px);height:var(--s,5px);border-radius:50%;background:#fff;opacity:var(--o,.6);box-shadow:0 0 6px #ffffff8c}
+.snow .flake{top:-26px;width:var(--s,15px);height:var(--s,15px);color:#fff;opacity:var(--o,.72);filter:drop-shadow(0 1px 2px #19345166);animation-name:fallflake}
+.snow .flake svg{display:block;width:100%;height:100%}
+.tree .lamp{animation:twinkle 2.6s ease-in-out infinite}
+.tree .lamp:nth-of-type(2n){animation-delay:-1.3s}
+.tree .lamp:nth-of-type(3n){animation-delay:-.7s}
+.greeting{display:inline-flex;align-items:center;gap:7px;color:#193451;font-weight:650}
+.greeting svg{display:block;width:1.15em;height:1.15em}
+@keyframes fall{0%{transform:translate3d(0,-20px,0)}100%{transform:translate3d(var(--dx,14px),360px,0)}}
+@keyframes fallflake{0%{transform:translate3d(0,-30px,0) rotate(0deg)}100%{transform:translate3d(var(--dx,26px),360px,0) rotate(220deg)}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@media(max-width:720px){.title>svg{display:none}.price b{font-size:1em}.price{gap:9px}main{width:93%}header{font-size:14px}.hat{top:-.46em}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}.tree .lamp{animation:none;opacity:1}}
 </style></head>
-<body><main><header><b>Сайт студии</b><span>Учебный пример</span></header>
-<section><div class="title"><div><h1>Фотостудия «Окно»</h1><p>Аренда зала и оборудования</p></div>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/><path d="m12 5.4-2.2-2M12 5.4l2.2-2M12 18.6l-2.2 2M12 18.6l2.2 2M4.9 9.4l-.6-2.9 2.2-1.7M19.1 14.6l.6 2.9-2.2 1.7M19.1 9.4l.6-2.9-2.2-1.7M4.9 14.6l-.6 2.9 2.2 1.7"/></g></symbol></svg>
+<main><header><b>Сайт студии</b><span>Учебный пример</span></header>
+<section><div class="title">
+<div class="snow" aria-hidden="true">
+<i style="--x:3%;--s:4px;--t:11s;--dl:-2s;--dx:16px;--o:.55"></i>
+<i style="--x:9%;--s:6px;--t:15s;--dl:-9s;--dx:-14px;--o:.5"></i>
+<i style="--x:15%;--s:3px;--t:9s;--dl:-4s;--dx:22px;--o:.65"></i>
+<svg class="flake" style="--x:20%;--s:13px;--t:17s;--dl:-12s;--dx:24px;--o:.65"><use href="#flake"/></svg>
+<i style="--x:27%;--s:5px;--t:13s;--dl:-7s;--dx:-20px;--o:.6"></i>
+<i style="--x:33%;--s:3px;--t:10s;--dl:-1s;--dx:10px;--o:.55"></i>
+<i style="--x:39%;--s:6px;--t:16s;--dl:-14s;--dx:18px;--o:.45"></i>
+<svg class="flake" style="--x:46%;--s:17px;--t:19s;--dl:-4s;--dx:-28px;--o:.6"><use href="#flake"/></svg>
+<i style="--x:53%;--s:4px;--t:12s;--dl:-10s;--dx:14px;--o:.6"></i>
+<i style="--x:59%;--s:5px;--t:14s;--dl:-3s;--dx:-12px;--o:.5"></i>
+<svg class="flake" style="--x:66%;--s:14px;--t:18s;--dl:-15s;--dx:22px;--o:.6"><use href="#flake"/></svg>
+<i style="--x:72%;--s:3px;--t:9s;--dl:-6s;--dx:-16px;--o:.65"></i>
+<i style="--x:78%;--s:6px;--t:15s;--dl:-11s;--dx:20px;--o:.45"></i>
+<i style="--x:84%;--s:4px;--t:11s;--dl:-5s;--dx:-14px;--o:.6"></i>
+<svg class="flake" style="--x:89%;--s:12px;--t:16s;--dl:-8s;--dx:18px;--o:.65"><use href="#flake"/></svg>
+<i style="--x:95%;--s:5px;--t:13s;--dl:-13s;--dx:-10px;--o:.5"></i>
+</div>
+<div class="copy"><h1>Фотостудия «<span class="o-hat">О<span class="hat" aria-hidden="true"><svg viewBox="0 0 104 92"><path fill="#d7483c" d="M11 61C16 38 33 11 55 10c17-1 27 16 34 44-10-5-22-4-35 3-15 7-31 10-43 4Z"/><path fill="#b9342c" d="M11 61C18 42 32 17 48 10c-8 12-14 30-17 52-8 3-14 3-20-1Z" opacity=".5"/><circle cx="91" cy="55" r="10" fill="#fffaf0"/><path fill="#f7f0e3" d="M4 63c11-3 22-5 35-8 17-4 35-7 54-9 6-1 11 4 11 10 1 6-4 11-10 12-19 3-38 6-55 9-12 2-24 3-33 1-5-2-7-9-2-15Z"/><path fill="#e7ddcb" d="M11 72c12 1 31-2 55-6 15-3 29-5 38-5-2 4-6 7-11 8-19 3-38 6-55 8-14 2-25 1-27-5Z" opacity=".85"/></svg></span>кно»</span></h1><p>Аренда зала и оборудования</p></div>
 <svg viewBox="0 0 420 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
 <path fill="#799eae" d="M75 0H420V200H0Z"/><path fill="#537588" d="M75 0h110l-32 160H13Z"/>
 <path fill="#e1c4a4" d="M12 160H420V200H0Z"/>
@@ -27,9 +66,24 @@ svg{display:block;width:40%;height:100%;position:absolute;right:0;top:0}
 <path fill="none" stroke="#f3ebdd" stroke-width="6" d="M275 0v145m-71-75h140"/>
 <g fill="none" stroke="#182d42" stroke-linecap="round" stroke-width="4"><path d="M128 74v95m-30 7 30-42 30 42m-30-42-5 48"/><path stroke-width="6" d="m295 133-9 47m50-47 8 47m-52-22h47"/></g>
 <rect x="282" y="126" width="64" height="11" rx="5" fill="#9d593c"/>
+<g class="tree">
+<rect x="377" y="170" width="10" height="14" rx="2" fill="#6b4a35"/>
+<path fill="#2c5b55" d="M382 90 400 126H364Z"/>
+<path fill="#386c62" d="M382 108 407 150H357Z"/>
+<path fill="#477e70" d="M382 127 414 174H350Z"/>
+<circle class="lamp" cx="382" cy="109" r="2.6" fill="#ffd36e"/>
+<circle class="lamp" cx="374" cy="129" r="2.4" fill="#ffefca"/>
+<circle class="lamp" cx="393" cy="134" r="2.4" fill="#e8b85c"/>
+<circle class="lamp" cx="368" cy="151" r="2.8" fill="#ffd36e"/>
+<circle class="lamp" cx="384" cy="148" r="2.5" fill="#fff6d8"/>
+<circle class="lamp" cx="399" cy="156" r="2.8" fill="#ffd36e"/>
+<circle class="lamp" cx="376" cy="167" r="2.4" fill="#e8b85c"/>
+<circle class="lamp" cx="396" cy="169" r="2.2" fill="#ffefca"/>
+<path fill="#ffd36e" d="m382 76 3.3 7.2 7.7.9-5.7 5.3 1.5 7.6-6.8-3.8-6.8 3.8 1.5-7.6-5.7-5.3 7.7-.9Z"/>
+</g>
 <path fill="#16293a" d="m88 39 61-19 38 79-74-2z"/><path fill="#fff" d="m149 20 25 14 28 54-15 11z"/>
 </svg></div>
 <div class="price" id="budni"><span>Зал «Светлый» · будни</span><b>2 000 ₽/час</b></div>
 <div class="price" id="vyhodnye"><span>Зал «Светлый» · выходные</span><b>3 000 ₽/час</b></div>
 <div class="price" id="grim"><span>Гримёрное место</span><b>500 ₽/час</b></div>
-</section><footer>Раздел «Стоимость аренды»</footer></main></body></html>
+</section><footer><span>Раздел «Стоимость аренды»</span><span class="greeting">С Новым годом! <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8b85c" d="m12 2 2.7 6.7L22 9.3l-5.4 4.8 1.6 6.9L12 17.3 5.8 21l1.6-6.9L2 9.3l7.3-.6Z"/></svg></span></footer></main></body></html>
