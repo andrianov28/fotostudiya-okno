@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт | Фотостудия «Окно»</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fa;color:#19253e;font:clamp(17px,1.8vw,25px)/1.4 'Segoe UI',sans-serif}
+main{width:min(94%,1060px);margin:clamp(16px,5vh,64px) auto}
+header,footer,.price{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header,footer{font-size:.77em;padding:12px 0 18px;color:#425274}footer{padding-top:20px;flex-wrap:wrap}
+b{font-weight:650}h1{font-size:clamp(32px,4.2vw,58px);letter-spacing:-.04em;line-height:1.04;margin:0 0 12px}
+p{margin:0}section{border-radius:22px;overflow:hidden;background:white;box-shadow:0 6px 26px #142b500b}
+.title{padding:clamp(22px,4vw,47px);display:flex;align-items:center;gap:15px;justify-content:space-between;background:#193451;color:#fff;position:relative}
+.title>div{z-index:1}.title p{font-size:.83em}.price{border-bottom:1px solid #dfe5ec;padding:22px clamp(17px,4vw,47px)}
+.price:last-child{border-bottom:0}.price b{white-space:nowrap;font-size:1.2em;letter-spacing:-.025em}
+.price:target{background:#ffed9f;box-shadow:inset 7px 0 #eab532;color:#162941}
+svg{display:block;width:40%;height:100%;position:absolute;right:0;top:0}
+@media(max-width:720px){svg{display:none}.price b{font-size:1em}.price{gap:9px}main{width:93%}header{font-size:14px}}
+</style></head>
+<body><main><header><b>Сайт студии</b><span>Учебный пример</span></header>
+<section><div class="title"><div><h1>Фотостудия «Окно»</h1><p>Аренда зала и оборудования</p></div>
+<svg viewBox="0 0 420 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<path fill="#799eae" d="M75 0H420V200H0Z"/><path fill="#537588" d="M75 0h110l-32 160H13Z"/>
+<path fill="#e1c4a4" d="M12 160H420V200H0Z"/>
+<path fill="#ffefca" d="M280 160L79 200H0l12-30 187-10zm47 0 16 40H113l182-40z"/>
+<path fill="#f3ebdd" d="M201 148V69a74 74 0 0 1 148 0v79Z"/>
+<path fill="#ffdaa3" d="M209 140V71a66 66 0 0 1 132 0v69Z"/>
+<path fill="#fff6d8" d="M209 140v-38l132-39v77Z"/>
+<path fill="none" stroke="#f3ebdd" stroke-width="6" d="M275 0v145m-71-75h140"/>
+<g fill="none" stroke="#182d42" stroke-linecap="round" stroke-width="4"><path d="M128 74v95m-30 7 30-42 30 42m-30-42-5 48"/><path stroke-width="6" d="m295 133-9 47m50-47 8 47m-52-22h47"/></g>
+<rect x="282" y="126" width="64" height="11" rx="5" fill="#9d593c"/>
+<path fill="#16293a" d="m88 39 61-19 38 79-74-2z"/><path fill="#fff" d="m149 20 25 14 28 54-15 11z"/>
+</svg></div>
+<div class="price" id="budni"><span>Зал «Светлый» · будни</span><b>2 000 ₽/час</b></div>
+<div class="price" id="vyhodnye"><span>Зал «Светлый» · выходные</span><b>3 000 ₽/час</b></div>
+<div class="price" id="grim"><span>Гримёрное место</span><b>500 ₽/час</b></div>
+</section><footer>Раздел «Стоимость аренды»</footer></main></body></html>
